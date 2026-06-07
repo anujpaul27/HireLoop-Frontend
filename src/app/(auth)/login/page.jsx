@@ -35,19 +35,9 @@ export default function LoginPage() {
 
     if (!validateForm()) return;
 
-    setIsSubmitting(true);
+    // setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSuccess(true);
-
-      setTimeout(() => {
-        setSuccess(false);
-        setEmail("");
-        setPassword("");
-        setErrors({});
-      }, 2000);
-    }, 1500);
+    console.log(e.target)
   };
 
   return (
@@ -232,7 +222,7 @@ export default function LoginPage() {
           <div className="border-t border-zinc-800 px-8 py-6 text-center">
             <p className="text-zinc-500 text-sm">
               Don&apos;t have an account?{" "}
-              <a href="#" className="text-blue-400 hover:underline font-medium">
+              <a href="/registration" className="text-blue-400 hover:underline font-medium">
                 Sign up
               </a>
             </p>
