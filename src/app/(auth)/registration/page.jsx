@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { authClient } from '@/lib/auth-client';
 
 export default function SignUpPage() {
   const [formData, setFormData] = useState({
@@ -65,11 +66,33 @@ export default function SignUpPage() {
     setIsSubmitting(true);
 
     const formData = new FormData(e.target);
-    const data = Object.fromEntries(formData.entries());
+    const obj = Object.fromEntries(formData.entries());
 
     // Simulate API call
-    
 
+    const {data,error} = await authClient.signUp.email({
+        email: obj.email,
+        password: obj.password,
+        name: obj.fullName,
+        callbackURL: "/"
+    })
+
+    if (error)
+    {
+        setErrors({ api: error.message || "An error occurred during signup" });
+        setIsSubmitting(false);
+    }
+    else
+    {
+        setSuccess(true);
+        setFormData({
+            fullName: '',
+            email: '',
+            password: '',
+            confirmPassword: '',
+        });
+        setIsSubmitting(false);
+    }
     
   };
 
